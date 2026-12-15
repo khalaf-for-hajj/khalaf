@@ -496,7 +496,7 @@ html, body { height: 100%; overflow: hidden; overscroll-behavior: none; }
 .zhelp { text-align: center; color: var(--ink-2); font-size: .92rem; line-height: 1.6; margin: 2px 0 4px; }
 .ctr .cta { width: 100%; }
 .dock button.zt { min-height: 68px; font-size: 1.45rem; }
-.dock.zdock .in { grid-template-columns: 1fr auto; }
+.dock.zdock .in, .dock.rdock .in { grid-template-columns: 1fr auto; }
 .dock button.zt[disabled] { background: var(--surface-2); color: var(--ink-2); opacity: .9; }
 .ctr .minor button { font-size: 1rem; }
 .zph.flash { animation: zflash .7s ease-out; }
@@ -2361,9 +2361,9 @@ const MAKKA_ABOUT = [
     const hasCtr = st.type === 'tawaf' || st.type === 'sai' || st.type === 'jamarat';
     const incomplete = hasCtr && !f.done[st.id];
     const nextLabel = nx ? `التالي: ${esc(nx.title)}` : 'إنهاء الأعمال';
-    const dock = `<div class="dock"><div class="in">
-      <button data-act="prev" ${i === 0 ? 'disabled' : ''} aria-label="المرحلة السابقة">${svg('chevR')}<span>السابق</span></button>
-      <button class="nx${incomplete ? ' soft' : ''}" data-act="next" id="nxBtn"><span>${nextLabel}</span>${svg(nx ? 'chevL' : 'check')}</button></div></div>`;
+    const dock = `<div class="dock rdock"><div class="in">
+      <button class="nx${incomplete ? ' soft' : ''}" data-act="next" id="nxBtn"><span>${nextLabel}</span>${svg(nx ? 'chevL' : 'check')}</button>
+      <button data-act="prev" ${i === 0 ? 'disabled' : ''} aria-label="المرحلة السابقة">${svg('chevR')}<span>السابق</span></button></div></div>`;
     const tools = `<button class="ibtn" data-act="map" aria-label="خريطة المراحل">${svg('list')}</button>`;
     return { html: page({ title: F.name, body, dock, tools }), after: afterRun };
   }
