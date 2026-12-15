@@ -495,6 +495,7 @@ html, body { height: 100%; overflow: hidden; overscroll-behavior: none; }
 .zhelp { text-align: center; color: var(--ink-2); font-size: .92rem; line-height: 1.6; margin: 2px 0 4px; }
 .ctr .cta { width: 100%; }
 .dock button.zt { min-height: 68px; font-size: 1.45rem; }
+.dock.zdock .in { grid-template-columns: 1fr auto; }
 .dock button.zt[disabled] { background: var(--surface-2); color: var(--ink-2); opacity: .9; }
 .ctr .minor button { font-size: 1rem; }
 .zph.flash { animation: zflash .7s ease-out; }
@@ -2531,9 +2532,9 @@ const MAKKA_ABOUT = [
         <li><b>•</b><span>قبل زيارة الأئمة (عليهم السلام).</span></li>
       </ul>
       <a class="golink" href="#dua-taqib-general"><span>التعقيبات العامة بعد الصلاة</span>${svg('chevL')}</a>`;
-    const dock = `<div class="dock"><div class="in">
-      <button data-act="zu" aria-label="تراجع عن آخر عدّة">${svg('undo')}<span>تراجع</span></button>
-      <button class="nx zt" id="zTap" data-act="zt"></button></div></div>`;
+    const dock = `<div class="dock zdock"><div class="in">
+      <button class="nx zt" id="zTap" data-act="zt"></button>
+      <button data-act="zu" aria-label="تراجع عن آخر عدّة">${svg('undo')}<span>تراجع</span></button></div></div>`;
     return { html: page({ title: 'تسبيح الزهراء', body, dock }), after: paintZahra };
   }
   function paintZahra() {
