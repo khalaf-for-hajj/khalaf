@@ -2763,9 +2763,12 @@ const MAKKA_ABOUT = [
       f.ctr[st.id] = n + 1; peek = 0; save(); buzz(14); paintCounter();
       if (n + 1 >= 7) finishStep();
     },
-    undo() {
-      const { f, st } = cur(); const n = f.ctr[st.id] || 0; if (n <= 0) return;
-      clearTimeout(autoT); f.ctr[st.id] = n - 1; delete f.done[st.id]; peek = 0; save(); paintCounter();
+    undo(el) {
+      const c0 = cur(); if ((c0.f.ctr[c0.st.id] || 0) <= 0) return;   // لا شيء للتراجع عنه: لا نطلب تأكيداً
+      confirmTap(el, 'اضغط للتأكيد', () => {
+        const { f, st } = cur(); const n = f.ctr[st.id] || 0; if (n <= 0) return;
+        clearTimeout(autoT); f.ctr[st.id] = n - 1; delete f.done[st.id]; peek = 0; save(); paintCounter();
+      });
     },
     reset(el) { confirmTap(el, 'اضغط للتأكيد', () => { const { f, st } = cur(); clearTimeout(autoT); f.ctr[st.id] = 0; delete f.done[st.id]; peek = 0; save(); paintCounter(); }); },
     'pk-'() { const { f, st } = cur(); peek--; paintDua(st, f.ctr[st.id] || 0); },
