@@ -489,6 +489,7 @@ html, body { height: 100%; overflow: hidden; overscroll-behavior: none; }
 .ring.z { transition: transform .08s ease-out; }
 #zCtr:active:not(:has(.minor:active)) .ring.z { transform: scale(.95); }
 #zCtr .ring.fin, #zCtr .minor { cursor: default; }
+#zCtr .minor button { background: var(--bg); }
 /* منطقة زر «إعادة العدّ»: لا تُحتسب النقرة فيها ولا في هوامشها كي لا تُضاف عدّة بالخطأ */
 #zCtr .minor { width: calc(100% + 32px); margin: 0 -16px -16px; padding: 20px 16px 16px; }
 .ring.z:focus-visible { outline: 3px solid var(--gold); outline-offset: 5px; border-radius: 50%; }
