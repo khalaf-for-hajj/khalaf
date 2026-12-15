@@ -13,11 +13,16 @@
 <meta name="twitter:card" content="summary">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <link rel="icon" type="image/png" href="apple-touch-icon.png">
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="حملة الخلف">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
 <title>تطبيق حملة الخلف</title>
 <meta name="claude:search" content="دليل عربي للعمرة المفردة وحج التمتع وأعمال شهر رجب على طريقة أهل البيت (ع)، فيه النية والأذكار والأدعية خطوة بخطوة، وتعقيبات الصلوات والأدعية المشهورة كدعاء كميل ودعاء الندبة، وتسبيح الزهراء (ع)، وزيارات الحجون ومزارات مكة المكرمة، وعدّاد للأشواط. تصميم هادئ بخط نسخ على خلفية فاتحة مزخرفة بألوان زمردية وذهبية، ويتبدّل بين الفاتح والداكن.">
 <meta name="claude:viewport-fit-sides" content="cover">
 <meta name="theme-color" content="#2D6B64">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&display=swap">
+<link rel="stylesheet" href="fonts/amiri.css">
 <style>
 /* Layout concept: a pilgrim's companion — quiet white pages with Islamic lattice, a teal/gold identity lifted from the campaign files,
    one large tap target per task, and a docked action bar so the next step is always under the thumb. */
@@ -480,6 +485,11 @@ html, body { height: 100%; overflow: hidden; overscroll-behavior: none; }
 .ring.z .big { font-size: 3.3rem; line-height: 1.15; margin: 0; }
 .ring.z .of { font-size: 1rem; line-height: 1.5; padding: 0; margin: 0; }
 .hint.zh { min-height: 0; }
+.ring.z { cursor: pointer; -webkit-tap-highlight-color: transparent; touch-action: manipulation; user-select: none; -webkit-user-select: none; transition: transform .08s ease-out; }
+.ring.z:active { transform: scale(.95); }
+.ring.z.fin { cursor: default; }
+.ring.z:focus-visible { outline: 3px solid var(--gold); outline-offset: 5px; border-radius: 50%; }
+.zhelp { text-align: center; color: var(--ink-2); font-size: .92rem; line-height: 1.6; margin: 2px 0 4px; }
 .ctr .cta { width: 100%; }
 .dock button.zt { min-height: 68px; font-size: 1.45rem; }
 .dock button.zt[disabled] { background: var(--surface-2); color: var(--ink-2); opacity: .9; }
@@ -2139,8 +2149,8 @@ const MAKKA_ABOUT = [
   const FALLBACK = ',"Noto Naskh Arabic","Scheherazade New","Amiri","Traditional Arabic","Geeza Pro","Noto Sans Arabic",serif';
   const FONTS = {
     amiri: { label: 'أميري', stack: '"Amiri"' + FALLBACK, css: null },
-    noto: { label: 'نوتو نسخ', stack: '"Noto Naskh Arabic"' + FALLBACK, css: 'https://fonts.googleapis.com/css2?family=Noto+Naskh+Arabic:wght@400;500;600;700&display=swap' },
-    sch: { label: 'شهرزاد', stack: '"Scheherazade New"' + FALLBACK, css: 'https://fonts.googleapis.com/css2?family=Scheherazade+New:wght@400;500;600;700&display=swap' },
+    noto: { label: 'نوتو نسخ', stack: '"Noto Naskh Arabic"' + FALLBACK, css: 'fonts/noto.css' },
+    sch: { label: 'شهرزاد', stack: '"Scheherazade New"' + FALLBACK, css: 'fonts/sch.css' },
   };
   function ensureFont(k) {
     const f = FONTS[k]; if (!f || !f.css || document.querySelector('link[data-font="' + k + '"]')) return;
@@ -2500,7 +2510,8 @@ const MAKKA_ABOUT = [
       <div class="ctr" id="zCtr">
         <div class="zchips" id="zChips" aria-hidden="true"></div>
         <div class="zph" id="zPh" aria-live="polite"></div>
-        <div class="ring z" id="zRing"><svg viewBox="0 0 168 168" aria-hidden="true"><circle class="trk" cx="84" cy="84" r="76" fill="none" stroke-width="10"/><circle class="prg" id="zPrg" cx="84" cy="84" r="76" fill="none" stroke-width="10" stroke-linecap="round" style="stroke-dasharray:${CIRC};stroke-dashoffset:${CIRC}"/></svg><div class="mid" id="zMid"></div></div>
+        <div class="ring z" id="zRing" data-act="zt" role="button" tabindex="0" aria-label="اضغط على الدائرة للعدّ"><svg viewBox="0 0 168 168" aria-hidden="true"><circle class="trk" cx="84" cy="84" r="76" fill="none" stroke-width="10"/><circle class="prg" id="zPrg" cx="84" cy="84" r="76" fill="none" stroke-width="10" stroke-linecap="round" style="stroke-dasharray:${CIRC};stroke-dashoffset:${CIRC}"/></svg><div class="mid" id="zMid"></div></div>
+        <div class="zhelp" id="zHelp">اضغط على الدائرة أو على الزر في أسفل الشاشة</div>
         <div class="hint zh" id="zHint"></div>
         <div id="zFin" style="width:100%"></div>
         <div class="minor"><button data-act="zr">إعادة العدّ من البداية</button></div>
@@ -2528,7 +2539,7 @@ const MAKKA_ABOUT = [
     const total = ZAHRA.slice(0, z.s).reduce((a, x) => a + x.n, 0) + z.n;
     $('#zChips').innerHTML = ZAHRA.map((x, i) => `<div class="zc${(i < z.s || (i === z.s && full)) ? ' d' : ''}${(!full && i === z.s) ? ' c' : ''}"><b>${esc(x.k)}</b><span class="num">${x.n}</span></div>`).join('');
     $('#zPrg').style.strokeDashoffset = CIRC * (1 - z.n / T);
-    $('#zRing').classList.toggle('fin', z.done);
+    $('#zRing').classList.toggle('fin', z.done); $('#zRing').setAttribute('aria-disabled', z.done ? 'true' : 'false'); $('#zHelp').hidden = z.done;
     $('#zMid').innerHTML = `<span class="big num">${z.n}</span><span class="of">من ${T}</span>`;
     $('#zPh').textContent = z.done ? 'تقبّل الله' : s.x;
     $('#zHint').innerHTML = z.done ? `<b>أتممتَ التسبيح</b> · ${ZAHRA_ALL} من ${ZAHRA_ALL}`
@@ -2831,7 +2842,10 @@ const MAKKA_ABOUT = [
       const s = $('#sample'); if (s) s.innerHTML = sampleHtml(CUR.id);
     }
   });
-  document.addEventListener('keydown', e => { if (e.key === 'Escape') { closeMap(); closeSettings(); } });
+  document.addEventListener('keydown', e => {
+    if (e.key === 'Escape') { closeMap(); closeSettings(); }
+    if ((e.key === 'Enter' || e.key === ' ') && e.target.matches && e.target.matches('.ring.z[data-act]')) { e.preventDefault(); fire(e.target, e); }
+  });
   document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'visible') keepAwake(CUR.v === 'run'); });
   window.addEventListener('hashchange', render);
 
@@ -2839,5 +2853,12 @@ const MAKKA_ABOUT = [
   render();
 })();
 
+</script>
+<script>
+if ('serviceWorker' in navigator && /^https?:$/.test(location.protocol)) {
+  window.addEventListener('load', function () {
+    try { navigator.serviceWorker.register('sw.js', { scope: './' }).catch(function () {}); } catch (e) {}
+  });
+}
 </script>
 </body></html>
