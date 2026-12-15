@@ -2,11 +2,11 @@
    - أول فتح (مع إنترنت): يُحفظ التطبيق كاملًا على الجوال.
    - بعد ذلك: يُفتح فورًا من الجوال، وإن وُجد إنترنت جُلبت نسخة أحدث بصمت وحُفظت،
      فتظهر عند الفتح التالي دون أي تنبيه أو إعادة تحميل أثناء استعمالك. */
-const CACHE = 'khalaf-app-v1';
+const CACHE = 'khalaf-app-v2';
 const SCOPE = self.registration.scope;                 // مثل https://…/khalaf/
 const INDEX = new URL('index.html', SCOPE).href;
 const CORE = [
-  'index.html', 'manifest.webmanifest', 'apple-touch-icon.png', 'icon-192.png', 'icon-512.png',
+  'index.html', 'manifest.webmanifest', 'apple-touch-icon-v2.png', 'icon-192.png', 'icon-512.png',
   'fonts/amiri.css', 'fonts/noto.css', 'fonts/sch.css',
 ];
 

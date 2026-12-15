@@ -11,8 +11,8 @@
 <meta property="og:image:height" content="256">
 <meta property="og:image:alt" content="شعار حملة الخلف للحج والعمرة">
 <meta name="twitter:card" content="summary">
-<link rel="apple-touch-icon" href="apple-touch-icon.png">
-<link rel="icon" type="image/png" href="apple-touch-icon.png">
+<link rel="apple-touch-icon" href="apple-touch-icon-v2.png">
+<link rel="icon" type="image/png" href="apple-touch-icon-v2.png">
 <link rel="manifest" href="manifest.webmanifest">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
@@ -485,9 +485,12 @@ html, body { height: 100%; overflow: hidden; overscroll-behavior: none; }
 .ring.z .big { font-size: 3.3rem; line-height: 1.15; margin: 0; }
 .ring.z .of { font-size: 1rem; line-height: 1.5; padding: 0; margin: 0; }
 .hint.zh { min-height: 0; }
-.ring.z { cursor: pointer; -webkit-tap-highlight-color: transparent; touch-action: manipulation; user-select: none; -webkit-user-select: none; transition: transform .08s ease-out; }
-.ring.z:active { transform: scale(.95); }
-.ring.z.fin { cursor: default; }
+#zCtr { cursor: pointer; -webkit-tap-highlight-color: transparent; touch-action: manipulation; user-select: none; -webkit-user-select: none; }
+.ring.z { transition: transform .08s ease-out; }
+#zCtr:active:not(:has(.minor:active)) .ring.z { transform: scale(.95); }
+#zCtr .ring.fin, #zCtr .minor { cursor: default; }
+/* منطقة زر «إعادة العدّ»: لا تُحتسب النقرة فيها ولا في هوامشها كي لا تُضاف عدّة بالخطأ */
+#zCtr .minor { width: calc(100% + 32px); margin: 0 -16px -16px; padding: 20px 16px 16px; }
 .ring.z:focus-visible { outline: 3px solid var(--gold); outline-offset: 5px; border-radius: 50%; }
 .zhelp { text-align: center; color: var(--ink-2); font-size: .92rem; line-height: 1.6; margin: 2px 0 4px; }
 .ctr .cta { width: 100%; }
@@ -2507,14 +2510,14 @@ const MAKKA_ABOUT = [
   /* ---------------- تسبيح الزهراء (ع) ---------------- */
   function viewZahra() {
     const body = `${crumb('#home', 'الرئيسية')}<h1 class="ttl">تسبيح الزهراء (عليها السلام)</h1>
-      <div class="ctr" id="zCtr">
+      <div class="ctr" id="zCtr" data-act="zt">
         <div class="zchips" id="zChips" aria-hidden="true"></div>
         <div class="zph" id="zPh" aria-live="polite"></div>
         <div class="ring z" id="zRing" data-act="zt" role="button" tabindex="0" aria-label="اضغط على الدائرة للعدّ"><svg viewBox="0 0 168 168" aria-hidden="true"><circle class="trk" cx="84" cy="84" r="76" fill="none" stroke-width="10"/><circle class="prg" id="zPrg" cx="84" cy="84" r="76" fill="none" stroke-width="10" stroke-linecap="round" style="stroke-dasharray:${CIRC};stroke-dashoffset:${CIRC}"/></svg><div class="mid" id="zMid"></div></div>
-        <div class="zhelp" id="zHelp">اضغط على الدائرة أو على الزر في أسفل الشاشة</div>
+        <div class="zhelp" id="zHelp">اضغط في أي مكان داخل المربع، أو على الزر في أسفل الشاشة</div>
         <div class="hint zh" id="zHint"></div>
         <div id="zFin" style="width:100%"></div>
-        <div class="minor"><button data-act="zr">إعادة العدّ من البداية</button></div>
+        <div class="minor" data-act="noop"><button data-act="zr">إعادة العدّ من البداية</button></div>
       </div>
       <div class="h3">طريقة التسبيح</div>
       <p class="lead">أربع وثلاثون تكبيرة، ثم ثلاث وثلاثون تحميدة، ثم ثلاث وثلاثون تسبيحة، والمجموع مئة. ويُستحب بعد كل صلاة قبل أن يثني المصلّي رجليه.</p>
